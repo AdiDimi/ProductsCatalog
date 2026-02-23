@@ -93,11 +93,16 @@ app.UseSwaggerUI(c =>
 // Map endpoints
 app.MapProductsEndpoints();
 
-
 // Health
 app.MapHealthChecks();
 
-// Initialize repository
-await app.InitializeAdsRepositoryAsync();
+// Initialize repository - skip during tests to avoid KeyVault resolution issues
+if (!app.Environment.IsEnvironment("Test"))
+{
+    await app.InitializeAdsRepositoryAsync();
+}
 
 app.Run();
+
+// Expose Program class for WebApplicationFactory in integration tests
+public partial class Program { }
