@@ -1,5 +1,5 @@
 # Build results
-back-end/bin/
+bin/
 obj/
 
 # Visual Studio user-specific files
